@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 800 600"
+     preserveAspectRatio="none">
+
+  <defs>
+
+    <linearGradient id="rainDrop"
+                    x1="0%"
+                    y1="0%"
+                    x2="0%"
+                    y2="100%">
+      <stop offset="0%" stop-color="#E3F2FD"/>
+      <stop offset="100%" stop-color="#42A5F5"/>
+    </linearGradient>
+
+  </defs>
+
+  <g stroke="url(#rainDrop)"
+     stroke-width="3"
+     stroke-linecap="round"
+     opacity="0.8">
+
+    <!-- Rain Drops -->
+
+    <line x1="40" y1="0" x2="20" y2="40">
+      <animateTransform attributeName="transform"
+        type="translate"
+        values="0,-80;0,680"
+        dur="0.7s"
+        repeatCount="indefinite"/>
+    </line>
+
+    <line x1="120" y1="-40" x2="100" y2="0">
+      <animateTransform attributeName="transform"
+        type="translate"
+        values="0,-120;0,680"
+        dur="0.9s"
+        repeatCount="indefinite"/>
+    </line>
+
+    <line x1="220" y1="-20" x2="200" y2="20">
+      <animateTransform attributeName="transform"
+        type="translate"
+        values="0,-100;0,700"
+        dur="0.8s"
+        repeatCount="indefinite"/>
+    </line>
+
+    <line x1="320" y1="-60" x2="300" y2="-20">
+      <animateTransform attributeName="transform"
+        type="translate"
+        values="0,-140;0,700"
+        dur="0.75s"
+        repeatCount="indefinite"/>
+    </line>
+
+    <line x1="420" y1="-30" x2="400" y2="10">
+      <animateTransform attributeName="transform"
+        type="translate"
+        values="0,-120;0,700"
+        dur="0.82s"
+        repeatCount="indefinite"/>
+    </line>
+
+    <line x1="520" y1="-10" x2="500" y2="30">
+      <animateTransform attributeName="transform"
+        type="translate"
+        values="0,-90;0,690"
+        dur="0.76s"
+        repeatCount="indefinite"/>
+    </line>
+
+    <line x1="620" y1="-50" x2="600" y2="-10">
+      <animateTransform attributeName="transform"
+        type="translate"
+        values="0,-150;0,700"
+        dur="0.88s"
+        repeatCount="indefinite"/>
+    </line>
+
+    <line x1="720" y1="-25" x2="700" y2="15">
+      <animateTransform attributeName="transform"
+        type="translate"
+        values="0,-110;0,700"
+        dur="0.73s"
+        repeatCount="indefinite"/>
+    </line>
+
+  </g>
+
+</svg>

@@ -1,0 +1,1440 @@
+/* ==========================================================
+   FLOODGUARD ENGINEERING
+   Premium Engineering Website
+   style.css — Part 1
+   ========================================================== */
+
+/* ---------- CSS VARIABLES ---------- */
+
+:root{
+
+    --bg:#07111d;
+    --bg2:#0d1b2d;
+    --surface:rgba(255,255,255,.08);
+    --surface2:rgba(255,255,255,.12);
+
+    --primary:#27b6ff;
+    --primary2:#64d8ff;
+
+    --text:#ffffff;
+    --muted:#bfd4e6;
+
+    --danger:#ff4d4d;
+    --success:#3cff91;
+    --warning:#ffd54d;
+
+    --radius:18px;
+
+    --shadow:
+    0 20px 60px rgba(0,0,0,.35);
+
+}
+
+/* ---------- RESET ---------- */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    background:
+    radial-gradient(circle at top,#10314d,#07111d 60%);
+
+    color:var(--text);
+
+    overflow-x:hidden;
+
+}
+
+/* ---------- SCROLLBAR ---------- */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#06101c;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:var(--primary);
+
+    border-radius:20px;
+
+}
+
+/* ---------- LINKS ---------- */
+
+a{
+
+    color:inherit;
+
+    text-decoration:none;
+
+}
+
+/* ---------- IMAGES ---------- */
+
+img{
+
+    display:block;
+
+    max-width:100%;
+
+}
+
+/* ---------- BACKGROUND ---------- */
+
+.background-grid{
+
+    position:fixed;
+
+    inset:0;
+
+    background-image:
+
+    linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+
+    linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+
+    background-size:45px 45px;
+
+    pointer-events:none;
+
+    z-index:-3;
+
+}
+
+.background-glow{
+
+    position:fixed;
+
+    width:550px;
+
+    height:550px;
+
+    border-radius:50%;
+
+    filter:blur(120px);
+
+    opacity:.25;
+
+    z-index:-2;
+
+}
+
+.glow-one{
+
+    top:-150px;
+
+    left:-120px;
+
+    background:#1c8cff;
+
+}
+
+.glow-two{
+
+    right:-150px;
+
+    bottom:-150px;
+
+    background:#00d4ff;
+
+}
+
+/* ---------- LOADER ---------- */
+
+#loader{
+
+    position:fixed;
+
+    inset:0;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:30px;
+
+    background:#04101a;
+
+    z-index:99999;
+
+    transition:.8s;
+
+}
+
+.loader-logo img{
+
+    width:90px;
+
+    margin:auto;
+
+}
+
+.loader-logo h1{
+
+    margin-top:20px;
+
+    font-size:2rem;
+
+}
+
+.loader-bar{
+
+    width:260px;
+
+    height:8px;
+
+    border-radius:20px;
+
+    background:#10233b;
+
+    overflow:hidden;
+
+}
+
+.loader-progress{
+
+    height:100%;
+
+    width:0;
+
+    background:linear-gradient(
+        90deg,
+        var(--primary),
+        var(--primary2)
+    );
+
+    animation:loading 2.2s linear forwards;
+
+}
+
+@keyframes loading{
+
+    from{width:0;}
+
+    to{width:100%;}
+
+}
+
+/* ---------- NAVBAR ---------- */
+
+header{
+
+    position:fixed;
+
+    width:100%;
+
+    top:0;
+
+    left:0;
+
+    z-index:500;
+
+}
+
+.navbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 8%;
+
+    backdrop-filter:blur(18px);
+
+    background:rgba(5,20,35,.55);
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.brand{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+    font-size:1.35rem;
+
+    font-weight:700;
+
+}
+
+.brand img{
+
+    width:42px;
+
+}
+
+.nav-links{
+
+    display:flex;
+
+    list-style:none;
+
+    gap:28px;
+
+}
+
+.nav-links a{
+
+    transition:.3s;
+
+}
+
+.nav-links a:hover{
+
+    color:var(--primary);
+
+}
+
+.mobile-toggle{
+
+    display:none;
+
+}
+
+/* ---------- HERO ---------- */
+
+.hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+    padding:140px 8% 80px;
+
+}
+
+.hero-content{
+
+    width:100%;
+
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:70px;
+
+    align-items:center;
+
+}
+
+.hero h4{
+
+    color:var(--primary2);
+
+    margin-bottom:18px;
+
+    letter-spacing:2px;
+
+}
+
+.hero h1{
+
+    font-size:4rem;
+
+    line-height:1.15;
+
+}
+
+.hero h1 span{
+
+    color:var(--primary);
+
+}
+
+.hero p{
+
+    margin-top:28px;
+
+    color:var(--muted);
+
+    line-height:1.8;
+
+    max-width:650px;
+
+}
+
+.hero-buttons{
+
+    display:flex;
+
+    gap:18px;
+
+    margin-top:40px;
+
+}
+
+.primary-btn,
+.secondary-btn{
+
+    padding:15px 30px;
+
+    border-radius:999px;
+
+    font-weight:600;
+
+    transition:.35s;
+
+    cursor:pointer;
+
+    border:none;
+
+}
+
+.primary-btn{
+
+    background:linear-gradient(
+    90deg,
+    var(--primary),
+    var(--primary2));
+
+    color:#00111f;
+
+}
+
+.secondary-btn{
+
+    background:transparent;
+
+    color:white;
+
+    border:2px solid var(--primary);
+
+}
+
+.primary-btn:hover,
+.secondary-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 10px 30px rgba(39,182,255,.4);
+
+}
+
+.hero-image{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.hero-image img{
+
+    width:85%;
+
+    animation:float 4s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+    0%,100%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-18px);
+
+    }
+
+}
+/* ==========================================================
+   SECTIONS
+========================================================== */
+
+.section{
+    padding:100px 8%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:2.8rem;
+    margin-bottom:18px;
+}
+
+.section-title p{
+    color:var(--muted);
+    max-width:760px;
+    margin:auto;
+    line-height:1.8;
+}
+
+/* ==========================================================
+   GLASS CARDS
+========================================================== */
+
+.glass-card{
+
+    background:var(--surface);
+
+    backdrop-filter:blur(20px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:var(--radius);
+
+    padding:35px;
+
+    box-shadow:var(--shadow);
+
+    transition:.35s;
+
+}
+
+.glass-card:hover{
+
+    transform:translateY(-8px);
+
+    border-color:rgba(39,182,255,.45);
+
+    box-shadow:
+    0 20px 60px rgba(39,182,255,.18);
+
+}
+
+.glass-card h3{
+
+    color:var(--primary2);
+
+    margin-bottom:18px;
+
+}
+
+.glass-card p{
+
+    color:var(--muted);
+
+    line-height:1.8;
+
+}
+
+/* ==========================================================
+   ABOUT GRID
+========================================================== */
+
+.about-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:30px;
+
+}
+
+/* ==========================================================
+   TECHNOLOGY GRID
+========================================================== */
+
+.tech-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(260px,1fr));
+
+    gap:30px;
+
+}
+
+/* ==========================================================
+   STATISTICS
+========================================================== */
+
+.stats-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:30px;
+
+}
+
+.stat-card{
+
+    text-align:center;
+
+}
+
+.stat-card h3{
+
+    font-size:3rem;
+
+    color:var(--primary);
+
+    margin-bottom:12px;
+
+}
+
+.stat-card p{
+
+    color:var(--muted);
+
+}
+
+/* ==========================================================
+   ENGINEERING PROCESS
+========================================================== */
+
+.process-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(240px,1fr));
+
+    gap:30px;
+
+}
+
+.process-grid h3{
+
+    font-size:2.2rem;
+
+    color:var(--primary);
+
+}
+
+.process-grid h4{
+
+    margin:14px 0;
+
+}
+
+/* ==========================================================
+   SUSTAINABILITY
+========================================================== */
+
+#sustainability .glass-card{
+
+    min-height:240px;
+
+}
+
+/* ==========================================================
+   SIMULATION LAYOUT
+========================================================== */
+
+.simulation-layout{
+
+    display:grid;
+
+    grid-template-columns:
+    340px
+    1fr;
+
+    gap:35px;
+
+    align-items:start;
+
+}
+
+/* ==========================================================
+   DASHBOARD
+========================================================== */
+
+.dashboard h3{
+
+    margin-bottom:30px;
+
+}
+
+.dashboard-item{
+
+    margin-bottom:26px;
+
+}
+
+.dashboard-item span{
+
+    display:block;
+
+    margin-bottom:10px;
+
+    color:var(--muted);
+
+}
+
+.status{
+
+    display:inline-block;
+
+    padding:8px 16px;
+
+    border-radius:999px;
+
+    font-size:.9rem;
+
+    font-weight:600;
+
+}
+
+.safe{
+
+    background:rgba(60,255,145,.15);
+
+    color:var(--success);
+
+}
+
+.normal{
+
+    background:rgba(255,213,77,.15);
+
+    color:var(--warning);
+
+}
+
+.danger{
+
+    background:rgba(255,77,77,.15);
+
+    color:var(--danger);
+
+}
+
+/* ==========================================================
+   WATER LEVEL
+========================================================== */
+
+.level-meter{
+
+    height:18px;
+
+    width:100%;
+
+    border-radius:999px;
+
+    background:#10233b;
+
+    overflow:hidden;
+
+    margin-bottom:10px;
+
+}
+
+.level-fill{
+
+    height:100%;
+
+    width:0%;
+
+    border-radius:999px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #1ea7ff,
+        #63dbff
+    );
+
+    transition:.35s;
+
+}
+
+/* ==========================================================
+   BUTTON GROUP
+========================================================== */
+
+.simulation-buttons{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:15px;
+
+    margin-top:35px;
+
+}
+
+.simulation-buttons button{
+
+    width:100%;
+
+}
+/* ==========================================================
+   SIMULATION SCENE
+========================================================== */
+
+.simulation-scene{
+
+    position:relative;
+
+    height:620px;
+
+    overflow:hidden;
+
+    border-radius:22px;
+
+    background:
+    linear-gradient(
+        to bottom,
+        #0b2743 0%,
+        #163d63 45%,
+        #345d78 100%
+    );
+
+}
+
+/* ================= SKY ================= */
+
+.sky{
+
+    position:absolute;
+
+    inset:0;
+
+    overflow:hidden;
+
+}
+
+/* ================= CLOUDS ================= */
+
+.cloud{
+
+    position:absolute;
+
+    background:rgba(255,255,255,.08);
+
+    border-radius:100px;
+
+    filter:blur(1px);
+
+}
+
+.cloud::before,
+.cloud::after{
+
+    content:"";
+
+    position:absolute;
+
+    background:inherit;
+
+    border-radius:100px;
+
+}
+
+.cloud-one{
+
+    width:180px;
+    height:55px;
+
+    top:70px;
+    left:8%;
+
+    animation:cloudMove 40s linear infinite;
+
+}
+
+.cloud-one::before{
+
+    width:70px;
+    height:70px;
+
+    left:18px;
+    top:-25px;
+
+}
+
+.cloud-one::after{
+
+    width:90px;
+    height:90px;
+
+    right:20px;
+    top:-35px;
+
+}
+
+.cloud-two{
+
+    width:220px;
+    height:65px;
+
+    top:130px;
+    right:8%;
+
+    animation:cloudMove 55s linear infinite;
+
+}
+
+.cloud-two::before{
+
+    width:90px;
+    height:90px;
+
+    left:25px;
+    top:-40px;
+
+}
+
+.cloud-two::after{
+
+    width:85px;
+    height:85px;
+
+    right:30px;
+    top:-28px;
+
+}
+
+.cloud-three{
+
+    width:140px;
+    height:45px;
+
+    top:45px;
+    left:55%;
+
+    animation:cloudMove 46s linear infinite;
+
+}
+
+@keyframes cloudMove{
+
+    from{
+
+        transform:translateX(-50px);
+
+    }
+
+    to{
+
+        transform:translateX(70px);
+
+    }
+
+}
+
+/* ================= RAIN ================= */
+
+.rain-layer{
+
+    position:absolute;
+
+    inset:0;
+
+    opacity:0;
+
+    pointer-events:none;
+
+}
+
+.rain-layer.active{
+
+    opacity:1;
+
+}
+
+.rain-layer img{
+
+    width:100%;
+    height:100%;
+
+    object-fit:cover;
+
+    animation:rainMove .55s linear infinite;
+
+}
+
+@keyframes rainMove{
+
+    from{
+
+        transform:translateY(-40px);
+
+    }
+
+    to{
+
+        transform:translateY(40px);
+
+    }
+
+}
+
+/* ================= LIGHTNING ================= */
+
+.lightning{
+
+    position:absolute;
+
+    inset:0;
+
+    background:white;
+
+    opacity:0;
+
+    pointer-events:none;
+
+}
+
+.lightning.flash{
+
+    animation:lightningFlash .35s ease;
+
+}
+
+@keyframes lightningFlash{
+
+    0%{
+
+        opacity:0;
+
+    }
+
+    15%{
+
+        opacity:.95;
+
+    }
+
+    100%{
+
+        opacity:0;
+
+    }
+
+}
+
+/* ================= GROUND ================= */
+
+.ground{
+
+    position:absolute;
+
+    bottom:0;
+
+    left:0;
+
+    width:100%;
+
+    height:120px;
+
+    background:#22482d;
+
+}
+
+/* ================= HOUSE ================= */
+
+.house-container{
+
+    position:absolute;
+
+    bottom:120px;
+
+    left:50%;
+
+    transform:translateX(-50%);
+
+    width:250px;
+
+    z-index:20;
+
+}
+
+.house-container img{
+
+    width:100%;
+
+}
+
+/* ================= HYDRAULIC BARRIER ================= */
+
+.barrier-container{
+
+    position:absolute;
+
+    bottom:120px;
+
+    left:50%;
+
+    transform:translateX(-50%) translateY(170px);
+
+    width:420px;   /* intentionally wider than house */
+
+    z-index:40;
+
+    transition:1.2s ease;
+
+}
+
+.barrier-container.active{
+
+    transform:translateX(-50%) translateY(0);
+
+}
+
+.barrier-container img{
+
+    width:100%;
+
+}
+
+/* ================= FLOOD WATER ================= */
+
+.water{
+
+    position:absolute;
+
+    left:0;
+
+    bottom:0;
+
+    width:100%;
+
+    height:0;
+
+    overflow:hidden;
+
+    z-index:10;
+
+    transition:4.5s linear;
+
+}
+
+.water.active{
+
+    height:260px;
+
+}
+
+.water img{
+
+    position:absolute;
+
+    top:-45px;
+
+    width:100%;
+
+    animation:waveMove 4s linear infinite;
+
+}
+
+.water::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    linear-gradient(
+        rgba(24,142,255,.78),
+        rgba(11,72,152,.88)
+    );
+
+}
+
+@keyframes waveMove{
+
+    from{
+
+        transform:translateX(0);
+
+    }
+
+    to{
+
+        transform:translateX(-140px);
+
+    }
+
+}
+/* ==========================================================
+   TEAM
+========================================================== */
+
+.team-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.team-card{
+    text-align:center;
+}
+
+.team-card img{
+    width:120px;
+    height:120px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    border:3px solid var(--primary);
+    background:#10233b;
+}
+
+.team-card h3{
+    margin-bottom:8px;
+}
+
+.team-card p{
+    color:var(--muted);
+}
+
+/* ==========================================================
+   CONTACT
+========================================================== */
+
+.contact-card{
+    max-width:800px;
+    margin:auto;
+}
+
+.contact-card form{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.contact-card input,
+.contact-card textarea{
+
+    width:100%;
+
+    padding:18px;
+
+    border-radius:12px;
+
+    border:1px solid rgba(255,255,255,.1);
+
+    background:rgba(255,255,255,.05);
+
+    color:#fff;
+
+    font-size:1rem;
+
+    outline:none;
+
+    transition:.3s;
+
+}
+
+.contact-card input:focus,
+.contact-card textarea:focus{
+
+    border-color:var(--primary);
+
+    box-shadow:0 0 20px rgba(39,182,255,.2);
+
+}
+
+/* ==========================================================
+   FOOTER
+========================================================== */
+
+footer{
+
+    padding:70px 8%;
+
+    border-top:1px solid rgba(255,255,255,.08);
+
+    background:#06111b;
+
+    text-align:center;
+
+}
+
+.footer-content img{
+
+    width:70px;
+
+    margin:0 auto 20px;
+
+}
+
+.footer-content h2{
+
+    margin-bottom:15px;
+
+}
+
+.footer-content p{
+
+    color:var(--muted);
+
+    line-height:1.8;
+
+}
+
+.copyright{
+
+    margin-top:30px;
+
+    font-size:.9rem;
+
+}
+
+/* ==========================================================
+   ANIMATIONS
+========================================================== */
+
+.fade-up{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    transition:.8s;
+
+}
+
+.fade-up.show{
+
+    opacity:1;
+
+    transform:none;
+
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media(max-width:1100px){
+
+.hero-content{
+grid-template-columns:1fr;
+text-align:center;
+}
+
+.hero-image{
+order:-1;
+}
+
+.simulation-layout{
+grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:900px){
+
+.nav-links{
+display:none;
+}
+
+.mobile-toggle{
+display:flex;
+flex-direction:column;
+gap:5px;
+cursor:pointer;
+}
+
+.mobile-toggle span{
+width:28px;
+height:3px;
+background:#fff;
+border-radius:3px;
+}
+
+.hero h1{
+font-size:3rem;
+}
+
+.section{
+padding:80px 6%;
+}
+
+}
+
+@media(max-width:650px){
+
+.hero{
+padding-top:120px;
+}
+
+.hero h1{
+font-size:2.4rem;
+}
+
+.hero-buttons{
+flex-direction:column;
+}
+
+.primary-btn,
+.secondary-btn{
+width:100%;
+text-align:center;
+}
+
+.simulation-scene{
+height:500px;
+}
+
+.house-container{
+width:180px;
+}
+
+.barrier-container{
+width:320px;
+}
+
+}
+
+/* ==========================================================
+   SMALL UTILITIES
+========================================================== */
+
+.text-center{
+text-align:center;
+}
+
+.mt-2{
+margin-top:20px;
+}
+
+.mt-3{
+margin-top:30px;
+}
+
+.mt-4{
+margin-top:40px;
+}
+
+.hidden{
+display:none;
+}

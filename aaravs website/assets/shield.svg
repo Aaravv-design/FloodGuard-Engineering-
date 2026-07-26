@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512">
+
+  <defs>
+
+    <linearGradient id="shieldGradient"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%">
+      <stop offset="0%" stop-color="#6FE6FF"/>
+      <stop offset="100%" stop-color="#0077FF"/>
+    </linearGradient>
+
+    <linearGradient id="innerGradient"
+                    x1="0%"
+                    y1="0%"
+                    x2="0%"
+                    y2="100%">
+      <stop offset="0%" stop-color="#F8FDFF"/>
+      <stop offset="100%" stop-color="#CFEAFF"/>
+    </linearGradient>
+
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+  </defs>
+
+  <!-- Outer Shield -->
+
+  <path
+    d="
+      M256 36
+      L402 94
+      V220
+      C402 334
+      332 425
+      256 476
+      C180 425
+      110 334
+      110 220
+      V94
+      Z"
+    fill="url(#shieldGradient)"
+    filter="url(#glow)"/>
+
+  <!-- Inner Shield -->
+
+  <path
+    d="
+      M256 78
+      L366 122
+      V220
+      C366 305
+      315 371
+      256 413
+      C197 371
+      146 305
+      146 220
+      V122
+      Z"
+    fill="url(#innerGradient)"
+    opacity="0.95"/>
+
+  <!-- Check Mark -->
+
+  <path
+    d="
+      M192 245
+      L238 292
+      L324 192"
+    fill="none"
+    stroke="#0077FF"
+    stroke-width="22"
+    stroke-linecap="round"
+    stroke-linejoin="round"/>
+
+</svg>
